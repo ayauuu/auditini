@@ -1,0 +1,11 @@
+cd C:\path\to\mizan-platform
+@"
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.env
+audit_result.json
+enriched_audit_result.json
+*.pdf
+"@ | Out-File -FilePath .gitignore -Encoding utf8
