@@ -1,14 +1,14 @@
-# Mizan — Zero-Code-Egress Neuro-Symbolic RegTech Platform
+# AudiTini — Zero-Code-Egress Neuro-Symbolic RegTech Platform
 
-**Mizan** is a pre-audit compliance and data-sovereignty platform built for Tunisian fintechs preparing for **ANCS 3.1** (aligned with ISO/IEC 27002:2022), **Circulaire BCT 2026-10**, and **Loi Organique 2004-63 (INPDP)** reviews.
+**AudiTini** is a pre-audit compliance and data-sovereignty platform built for Tunisian fintechs preparing for **ANCS 3.1** (aligned with ISO/IEC 27002:2022), **Circulaire BCT 2026-10**, and **Loi Organique 2004-63 (INPDP)** reviews.
 
-In Tunisia, an official annual ANCS cybersecurity audit or ISO 27001 readiness cycle costs **20,000 to 50,000 DT**, and avoidable compliance gaps can delay BCT licensing by **3 to 6 months**. Mizan detects violations locally before the official auditor arrives.
+In Tunisia, an official annual ANCS cybersecurity audit or ISO 27001 readiness cycle costs **20,000 to 50,000 DT**, and avoidable compliance gaps can delay BCT licensing by **3 to 6 months**. AudiTini detects violations locally before the official auditor arrives.
 
 ---
 
 ## Core Architecture: Zero-Code-Egress Neuro-Symbolic AI
 
-Mizan never uploads a company's full codebase to an external LLM—preserving source-code confidentiality, eliminating raw PII exposure, and keeping AI inference cost flat at **~$0.002 per scan** regardless of repository size.
+AudiTini never uploads a company's full codebase to an external LLM—preserving source-code confidentiality, eliminating raw PII exposure, and keeping AI inference cost flat at **~$0.002 per scan** regardless of repository size.
 
 1. **Local Deterministic Scanner (`scanner.py`) — Symbolic Layer**
    - Executes **100% locally** in under 2 seconds with **zero network calls**.
@@ -18,9 +18,9 @@ Mizan never uploads a company's full codebase to an external LLM—preserving so
 2. **Anonymization & AI Legal Engine (`ai_auditor.py`) — Neuro Layer** *(Next Stage)*
    - Strips all source code snippets, masks internal file paths (`FILE_01`, `FILE_02`), and scrubs literals/PII to produce an **anonymized ~2–3 KB metadata payload** (`0 bytes` of source code egress).
    - Pairs that anonymized payload with Tunisian legal texts (`rules_context.txt`) via `google-genai` (`gemini-2.5-flash`), with a full **offline French fallback mode** for air-gapped banking environments.
-   - Exports an **ANCS Modèle 2.1 PDF Pre-Audit Report** (`fpdf2`).
+   - Exports an **ANCS Modèle 2.1 PDF Pre-Audit Report** (`AudiTini_PreAudit_<ProjectName>.pdf`).
 
-3. **Executive Pre-Audit Dashboard (`mizan-dashboard/`)** *(Planned)*
+3. **Executive Pre-Audit Dashboard (`auditini-dashboard/`)** *(Planned)*
    - Interactive **Tunisia Data Sovereignty Map** plotting cross-border PII exfiltration arcs.
    - **ANCS 3.1 Maturity Radar Chart (0–5)** with live 4-question governance simulation.
    - **Zero-Code-Egress Proof Inspector** displaying the exact ~2 KB anonymized JSON payload sent to the AI layer.
@@ -40,7 +40,7 @@ Mizan never uploads a company's full codebase to an external LLM—preserving so
 ## Repository Structure
 
 ```text
-mizan-platform/
+auditini-platform/
 ├── DinarPay/              # Vulnerable demo fintech repo (5 files, 7 violations, 2 US leaks)
 │   ├── config.env         # Hardcoded JWT_SECRET & DB_PASSWORD (ANCS-01)
 │   ├── database.js        # Tunisian PII sent to US Firebase (LEAK-02)
